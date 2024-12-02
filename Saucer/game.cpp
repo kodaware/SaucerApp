@@ -7,6 +7,7 @@
 #include "LogManager.h"
 #include "ResourceManager.h"
 #include "Color.h"
+#include "Pause.h"
 
 #include "Saucer.h"
 #include "Hero.h"
@@ -39,6 +40,9 @@ int main(int argc, char* argv[]) {
 
     // Populate game world with some objects.
     populateWorld();
+
+    // Enable player to pause game.
+    new df::Pause(df::Keyboard::F10);
 
     // Run game (this blocks until game loop is over).
     GM.run();

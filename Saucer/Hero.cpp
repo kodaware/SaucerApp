@@ -132,7 +132,7 @@ void Hero::move(int dy) {
 	df::Vector new_pos(getPosition().getX(), getPosition().getY() + dy);
 	// If stays on window, allow move
 	if ((new_pos.getY() > 3) &&
-		(new_pos.getY() < WM.getBoundary().getVertical() - 1))
+		(new_pos.getY() < WM.getBoundary().getVertical()))
 	{
 		WM.moveObject(this, new_pos);
 	}
