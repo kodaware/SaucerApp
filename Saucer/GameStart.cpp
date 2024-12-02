@@ -1,0 +1,92 @@
+#include "GameStart.h"
+
+// Engine includes.
+#include "Color.h"
+#include "EventKeyboard.h"
+#include "GameManager.h"
+#include "LogManager.h"
+#include "ResourceManager.h"
+#include "WorldManager.h"
+
+// Game includes.
+#include "GameStart.h"
+#include "Hero.h"
+#include "Music.h"
+#include "Points.h"
+#include "Saucer.h"
+
+GameStart::GameStart() {
+	setType("GameStart");
+
+	// Link to "message" sprite
+	setSprite("gamestart");
+
+	// Put in center of screen
+	setLocation(df::CENTER_CENTER);
+
+	// Register for "keyboard" event
+	registerInterest(df::KEYBOARD_EVENT);
+
+	// Play start music
+    p_music = RM.getMusic("start music");
+	playMusic();
+}
+
+// Play start music.
+void GameStart::playMusic() {
+    if (p_music)
+        p_music->play();
+}
+
+// Handle event.
+// Return 0 if ignored, else 1.
+int GameStart::eventHandler(const df::Event* p_e) {
+    if (p_e->getType() == df::KEYBOARD_EVENT) {
+        df::EventKeyboard* p_keyboard_event = (df::EventKeyboard*)p_e;
+        switch (p_keyboard_event->getKey()) {
+        case df::Keyboard::P:  // play
+            start();
+            break;
+        case df::Keyboard::Q:	// quit
+            GM.setGameOver();
+            break;
+        default: // Key is not handled.
+            break;
+        }
+        return 1;
+    }
+
+    // If get here, have ignored this event.
+    return 0;
+}
+
+// Override default draw so as not to display "value".
+int GameStart::draw() {
+    return df::Object::draw();
+}
+
+void GameStart::start() {
+    // Create hero
+    new Hero;
+
+    // Spawn some saucers to shoot
+    for (int i = 0; i < 16; i++)
+        new Saucer;
+
+	// Setup heads-up display
+    new Points; // Points display
+
+    // Count of nukes
+    df::ViewObject* p_vo = new df::ViewObject;
+    p_vo->setLocation(df::TOP_LEFT);
+    p_vo->setViewString("Nukes");
+    p_vo->setValue(1);
+    p_vo->setColor(df::YELLOW);
+
+    // Pause start music.
+    if (p_music)
+        p_music->pause();
+
+    // When game starts, become inactive
+	setActive(false);
+}
